@@ -1,0 +1,17 @@
+{
+    "model_name": "poregrid_lgbm",
+    "project_url": "https://github.com/alexanderlvdi",
+    "date_submitted": "12-15-2026",
+    "author_email": "alaverdi1789@gmail.com",
+    "database_version": "jarvis-tools hmof (137,652 structures, exact 13,765 test split)",
+    "team_name": "Alexander LaVerdi",
+    "time_taken_seconds": {
+        "AI-SinglePropertyPrediction-max_co2_adsp-hmof-test-mae.csv.zip": 4789.0,
+        "AI-SinglePropertyPrediction-min_co2_adsp-hmof-test-mae.csv.zip": 4650.0
+    },
+    "language": "python",
+    "os": "linux",
+    "software_used": "numpy,scipy,pymatgen,lightgbm",
+    "hardware_used": "ARM64 Ampere-1 CPU, no GPU",
+    "git_url": []
+}
