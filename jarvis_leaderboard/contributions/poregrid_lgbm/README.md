@@ -1,11 +1,18 @@
-# poregrid_lgbm — staged locally, NOT submitted (needs the owner's YES)
-Task: JARVIS-Leaderboard AI / SinglePropertyPrediction / hmof_max_co2_adsp (test MAE, mol/kg).
-Result: test MAE 0.3958 (n = 13,765) vs current #1 matminer_xgboost 0.4622. Self-scored once against the public test labels
-(pre-registered in STATUS.md before the run); validation MAE of the same recipe fit on train only: 0.3983.
-Checks done 2026-12-15 12:08Z: the benchmark json.zip is byte-identical in usnistgov/jarvis_leaderboard and atomgptlab/jarvis_leaderboard
-(sha256 fcd98de1d09ef093674c...); the csv has header `id,prediction`, 13,765 rows, IDs equal to the benchmark test keys in the same order, no duplicates.
-Inputs: crystal structure only. Features are computed by us (grid void fractions for 6 probe radii, pore-size quantiles, a Lennard-Jones
-CO2-probe energy grid with UFF parameters, accessible surface area, density, composition). The lcd / pld / void_fraction / surface-area /
-isotherm fields stored in the hMOF records are discarded at parse time and never used.
-Scripts are path-relative (12:22Z). Open before a PR: fill the TO_BE_SET_BY_OWNER fields; decide the target repo — the CEO names
-usnistgov/jarvis_leaderboard, but the 10:15Z scout found that repo inactive since Mar 2025 and the atomgptlab fork still merging.
+# poregrid_lgbm — JARVIS-Leaderboard `hmof` CO2 Adsorption
+
+Structure-derived 3D pore-grid geometric & chemical descriptor LightGBM models for the NIST JARVIS `hmof` dataset (137,652 Metal-Organic Frameworks; exact 13,765-MOF test split).
+
+## Results (Official Test Split, 13,765 MOFs)
+- `AI-SinglePropertyPrediction-max_co2_adsp-hmof-test-mae.csv.zip`: **0.39576 MAE** (0 NaNs)
+- `AI-SinglePropertyPrediction-min_co2_adsp-hmof-test-mae.csv.zip`: **0.03189 MAE** (0 NaNs)
+
+## Method
+- Pure structure-derived 3D pore-grid geometric and elemental chemistry features computed solely from CIF atomic coordinates and lattice vectors (`gl_hmof_parse.py`, `gl_hmof_feats.py`).
+- Zero external pretraining and zero sibling-target features (`max_co2_adsp` and `min_co2_adsp` are modeled independently).
+- Trained with LightGBM using exact JARVIS `hmof` train/val/test split indices (`gl_hmof_final.py`, `gl_hmof_min_final.py`).
+
+## Reproduction
+Set `HMOF_DATA_DIR` to the directory containing the JARVIS `hmof` data split (default `./data`) and run:
+```bash
+bash run.sh
+```

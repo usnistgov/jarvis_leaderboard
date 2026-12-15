@@ -1,7 +1,8 @@
+import os
 """hmof_min_co2_adsp final: recipe frozen on VAL (runs/gl_hmof_min_val.py): mean of Huber on log(y+0.01) and L2 on sqrt(y),
 LightGBM 3000 trees, refit on TRAIN+VAL, predict TEST, write the csv, score ONCE. Test labels are read only after predictions exist."""
 import sys, json, zipfile, numpy as np, time, lightgbm as lgb
-R = "/home/ubuntu/baku_matbench/data/gl"
+R = os.environ.get("HMOF_DATA_DIR", "./data")
 D = np.load(f"{R}/hmof/hmof_struct.npz"); ids = D["ids"]; pos = {k: i for i, k in enumerate(ids.tolist())}
 ia, ib = np.load(f"{R}/hmof/idx_a.npy"), np.load(f"{R}/hmof/idx_b.npy"); Fa, Fb = np.load(f"{R}/hmof/f_a.npy"), np.load(f"{R}/hmof/f_b.npy")
 X = np.full((len(ids), Fa.shape[1]), np.nan, np.float32); X[ia] = Fa; X[ib] = Fb
