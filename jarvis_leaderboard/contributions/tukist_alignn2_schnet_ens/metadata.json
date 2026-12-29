@@ -1,0 +1,19 @@
+{
+    "model_name": "tukist_alignn2_schnet_ens",
+    "project_url": "https://github.com/Tukist",
+    "date_submitted": "12-29-2026",
+    "author_email": "2590568618@qq.com",
+    "database_version": "12-12-2022",
+    "team_name": "Tukist",
+    "time_taken_seconds": {
+        "AI-SinglePropertyPrediction-formation_energy_peratom-dft_3d-test-mae.csv.zip": "4800"
+    },
+    "language": "python",
+    "os": "windows",
+    "software_used": "python 3.12, pytorch 2.11, numpy, pandas, pymatgen, xgboost 3.5, alignn (pretrained ALIGNN2-kNN-LB weights), our implementations of CGCNN, SchNet and XGBoost+RDF features",
+    "hardware_used": "NVIDIA GeForce RTX 4060 Laptop GPU 8GB + CPU",
+    "git_url": [
+        "https://github.com/atomgptlab/alignn"
+    ],
+    "notes": "Formation energy only. Prediction = 0.40 * official ALIGNN2-kNN-LB pretrained (formation_energy_peratom_knn_lb, figshare 34875336 file 70945629) + 0.15 * our CGCNN v2b + 0.35 * our SchNet (from scratch) + 0.10 * our XGBoost+RDF; weights are re-normalised over the components available for each test ID. Coverage: ALIGNN2 5,572; CGCNN 4,698; SchNet 4,698; XGBoost 4,701; 871 IDs use ALIGNN2 only and 3 IDs use ALIGNN2+XGBoost. Split (deterministic): official 5,572 test IDs excluded from training; 66,604 graphs (HuggingFace colabfit/JARVIS_DFT_3D_12_12_2022 co_0.parquet, method DFT-OptB88vdW); non_test=61,906 shuffled with numpy default_rng(42); first 5% (3,095) held-out validation, rest 58,811 training. Clean holdout for blend weights = our 3,095 val intersect official ALIGNN2 id_val = 234 structures (CGCNN early stopping used the full 3,095 val, which includes these 234; they were never used for gradient updates; SchNet early stopping used the other 2,861 val IDs only). Weights selected on the 234 clean structures only with grid step 0.05 over the simplex: val MAE 0.01981 (ALIGNN2 0.02795, SchNet 0.02657, CGCNN 0.03721, XGBoost 0.05007; previous 0.7/0.3 blend 0.02408). Official test labels were used once for the final evaluation: full 5,572 test MAE 0.02279 eV/atom (previous submission 0.02602). Seeds: split default_rng(42); XGBoost random_state=42 and inner early-stopping split default_rng(42); ALIGNN2 released config random_seed=123; CGCNN/SchNet split seed 42, training RNG not explicitly seeded in the recorded runs (checkpoints cgcnn_v2b_model.pt and schnet_fe_model.pt, sha256 published in README). Reproduce with commands in README.md / run.sh: build_features.py, build_rdf_features.py, build_global_feats.py, build_graphs.py, xgb_clean_val.py, train_cgcnn.py --epochs 35 --lr 1e-3, train_cgcnn_v2.py --epochs 60 --lr 1e-3, train_cgcnn_v2b.py --epochs 40 --lr 2e-4, train_schnet.py --epochs 50 --hidden 128 --layers 4, alignn_val_predict.py, fit_ensemble4.py, make_submission4.py."
+}
